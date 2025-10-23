@@ -117,18 +117,8 @@ class RemoteIO(io.IOBase):
         return True
 
     def seek(self, offset, whence=0):
-        if whence == 2 and self.file_size is None:
-            size = self.initial_buffer_size
-            self.buffer = self.fetch_fun((-size, None), stream=False)
-            self.file_size = self.buffer.size + self.buffer.position
-
-        try:
-            pos = self.buffer.seek(offset, whence)
-            self._seek_succeeded = True
-            return pos
-        except OutOfBound:
-            self._seek_succeeded = False
-            return self.buffer.position   # we ignore the issue here, we will check if buffer is fine during read
+        """TODO: Implement this function"""
+        pass
 
     def tell(self):
         return self.buffer.position
