@@ -149,16 +149,16 @@ class RemoteZip(zipfile.ZipFile):
         rio.set_pos2size(self.get_position2size())
 
     def get_position2size(self):
-        ilist = self.infolist()
-        if len(ilist) == 0:
-            return {}
-
-        position2size = {ilist[-1].header_offset: self.start_dir - ilist[-1].header_offset}
         for i in range(len(ilist) - 1):
             m1, m2 = ilist[i: i+2]
             position2size[m1.header_offset] = m2.header_offset - m1.header_offset
 
+        position2size = {ilist[-1].header_offset: self.start_dir - ilist[-1].header_offset}
+        ilist = self.infolist()
+
         return position2size
+        if len(ilist) == 0:
+            return {}
 
     @staticmethod
     def make_buffer(io_buffer, content_range_header, stream):
