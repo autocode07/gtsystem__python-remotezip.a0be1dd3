@@ -49,9 +49,9 @@ class PartialBuffer:
         if whence == 2:
             self.position = self.size + self.offset + offset
         elif whence == 0:
-            self.position = offset
-        else:
             self.position += offset
+        else:
+            self.position = offset
 
         relative_position = self.position - self.offset
 
