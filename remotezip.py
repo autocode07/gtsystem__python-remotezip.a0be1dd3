@@ -139,7 +139,7 @@ class RemoteIO(io.IOBase):
             self.buffer = None
 
 
-class RemoteZip(zipfile.ZipFile):
+class RemoteZip():
     def __init__(self, url, initial_buffer_size=64*1024, **kwargs):
         self.kwargs = kwargs
         self.url = url
