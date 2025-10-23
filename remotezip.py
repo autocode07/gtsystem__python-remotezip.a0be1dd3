@@ -131,6 +131,9 @@ class RemoteIO(io.IOBase):
             return self.buffer.position   # we ignore the issue here, we will check if buffer is fine during read
 
     def tell(self):
+        """TODO: Implement this function"""
+        if self.buffer is None:
+            return 0
         return self.buffer.position
 
     def close(self):
