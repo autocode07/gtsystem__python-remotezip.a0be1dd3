@@ -55,17 +55,12 @@ class PartialBuffer:
 
         relative_position = self.position - self.offset
 
-        if relative_position < 0 or relative_position >= self.size:
-            raise OutOfBound("Position out of buffer bound")
-
         if self.stream:
             buff_pos = self.buffer.tell()
             if relative_position < buff_pos:
                 raise OutOfBound("Negative seek not supported")
 
             skip_bytes = relative_position - buff_pos
-            if skip_bytes == 0:
-                return self.position
             self.buffer.read(skip_bytes)
         else:
             self.buffer.seek(relative_position)
