@@ -140,6 +140,22 @@ class RemoteIO(io.IOBase):
 
 
 class RemoteZip(zipfile.ZipFile):
+
+    @staticmethod
+    def request(url, range_header, kwargs):
+        kwargs['headers'] = headers = dict(kwargs.get('headers', {}))
+        headers['Range'] = range_header
+        res = requests.get(url, stream=True, **kwargs)
+        res.raise_for_status()
+        if 'Content-Range' not in res.headers:
+            raise RangeNotSupported("The server doesn't support range requests")
+        return res.raw, res.headers
+
+    @staticmethod
+    def make_buffer(io_buffer, content_range_header, stream):
+        range_min, range_max = content_range_header.split("/")[0][6:].split("-")
+        range_min, range_max = int(range_min), int(range_max)
+        return PartialBuffer(io_buffer, range_min, range_max - range_min + 1, stream)
     def __init__(self, url, initial_buffer_size=64*1024, **kwargs):
         self.kwargs = kwargs
         self.url = url
@@ -161,26 +177,10 @@ class RemoteZip(zipfile.ZipFile):
         return position2size
 
     @staticmethod
-    def make_buffer(io_buffer, content_range_header, stream):
-        range_min, range_max = content_range_header.split("/")[0][6:].split("-")
-        range_min, range_max = int(range_min), int(range_max)
-        return PartialBuffer(io_buffer, range_min, range_max - range_min + 1, stream)
-
-    @staticmethod
     def make_header(range_min, range_max):
         if range_max is None:
             return "bytes=%s%s" % (range_min, '' if range_min < 0 else '-')
         return "bytes=%s-%s" % (range_min, range_max)
-
-    @staticmethod
-    def request(url, range_header, kwargs):
-        kwargs['headers'] = headers = dict(kwargs.get('headers', {}))
-        headers['Range'] = range_header
-        res = requests.get(url, stream=True, **kwargs)
-        res.raise_for_status()
-        if 'Content-Range' not in res.headers:
-            raise RangeNotSupported("The server doesn't support range requests")
-        return res.raw, res.headers
 
     def fetch_fun(self, data_range, stream=False):
         range_header = self.make_header(*data_range)
