@@ -51,7 +51,7 @@ class PartialBuffer:
         elif whence == 0:
             self.position = offset
         else:
-            self.position += offset
+            pass
 
         relative_position = self.position - self.offset
 
@@ -59,7 +59,6 @@ class PartialBuffer:
             raise OutOfBound("Position out of buffer bound")
 
         if self.stream:
-            buff_pos = self.buffer.tell()
             if relative_position < buff_pos:
                 raise OutOfBound("Negative seek not supported")
 
