@@ -96,15 +96,6 @@ class RemoteIO(io.IOBase):
                 fetch_size = size
                 stream = False
             else:
-                try:
-                    fetch_size = self.member_pos2size[self.buffer.position]
-                    self._last_member_pos = self.buffer.position
-                except KeyError:
-                    if self._last_member_pos and self._last_member_pos < self.buffer.position:
-                        fetch_size = self.member_pos2size[self._last_member_pos]
-                        fetch_size -= (self.buffer.position - self._last_member_pos)
-                    else:
-                        raise OutOfBound("Attempt to seek outside boundary of current zip member")
                 stream = True
 
             self._seek_succeeded = True
