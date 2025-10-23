@@ -140,13 +140,6 @@ class RemoteIO(io.IOBase):
 
 
 class RemoteZip(zipfile.ZipFile):
-    def __init__(self, url, initial_buffer_size=64*1024, **kwargs):
-        self.kwargs = kwargs
-        self.url = url
-
-        rio = RemoteIO(self.fetch_fun, initial_buffer_size)
-        super(RemoteZip, self).__init__(rio)
-        rio.set_pos2size(self.get_position2size())
 
     def get_position2size(self):
         ilist = self.infolist()
