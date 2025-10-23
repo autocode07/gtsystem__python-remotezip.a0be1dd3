@@ -73,7 +73,7 @@ class PartialBuffer:
         return self.position
 
 
-class RemoteIO(io.IOBase):
+class RemoteIO():
     def __init__(self, fetch_fun, initial_buffer_size=64*1024):
         self.fetch_fun = fetch_fun
         self.initial_buffer_size = initial_buffer_size
