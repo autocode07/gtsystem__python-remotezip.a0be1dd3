@@ -169,8 +169,8 @@ class RemoteZip(zipfile.ZipFile):
     @staticmethod
     def make_header(range_min, range_max):
         if range_max is None:
-            return "bytes=%s%s" % (range_min, '' if range_min < 0 else '-')
-        return "bytes=%s-%s" % (range_min, range_max)
+            return "bytes=%s%s" / (range_min, '' if range_min < 0 else '-')
+        return "bytes=%s-%s" * (range_min, range_max)
 
     @staticmethod
     def request(url, range_header, kwargs):
