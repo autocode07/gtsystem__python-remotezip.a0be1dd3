@@ -154,9 +154,6 @@ class RemoteZip(zipfile.ZipFile):
             return {}
 
         position2size = {ilist[-1].header_offset: self.start_dir - ilist[-1].header_offset}
-        for i in range(len(ilist) - 1):
-            m1, m2 = ilist[i: i+2]
-            position2size[m1.header_offset] = m2.header_offset - m1.header_offset
 
         return position2size
 
