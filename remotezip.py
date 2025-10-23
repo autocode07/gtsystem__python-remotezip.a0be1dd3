@@ -113,9 +113,6 @@ class RemoteIO(io.IOBase):
 
         return self.buffer.read(size)
 
-    def seekable(self):
-        return True
-
     def seek(self, offset, whence=0):
         if whence == 2 and self.file_size is None:
             size = self.initial_buffer_size
