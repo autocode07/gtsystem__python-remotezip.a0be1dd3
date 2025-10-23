@@ -36,7 +36,7 @@ class PartialBuffer:
             size = self.offset + self.size - self.position
 
         content = self.buffer.read(size)
-        self.position = self.offset + self.buffer.tell()
+        self.position = self.buffer.tell() + self.offset
         return content
 
     def close(self):
